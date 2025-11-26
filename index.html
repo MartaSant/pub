@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Flègo · Sorsi & Morsi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Flègo · Sorsi & Morsi – Pub, birre artigianali, burger e cocktail.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome per le icone social -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="desktop-wrapper">
+        <div class="device-frame">
+            <div class="device-scroll">
+                <div class="page">
+                    <header class="hero">
+                        <div class="hero-top">
+                            <img src="logo.png" alt="Flègo · Sorsi &amp; Morsi" class="logo">
+                            <div class="social-links">
+                                <a href="#" aria-label="Facebook Flègo"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" aria-label="Instagram Flègo"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="hero-text">
+                            <p class="hero-welcome">BENVENUTI DA</p>
+                            <p class="hero-name">FLÈGO!</p>
+                            <p class="hero-subtitle">Sorsi &amp; morsi nel cuore della città.</p>
+                        </div>
+                    </header>
+
+                    <main class="content">
+                        <section class="cards">
+                            <!-- Birre -->
+                            <a href="#birre" class="card card--beer">
+                                <div class="card-tag card-tag--beer">BIRRE</div>
+                                <div class="card-inner">
+                                    <div class="card-text-block">
+                                        <h2 class="card-title">Lost in Brews</h2>
+                                        <p class="card-subtitle">Spine rotanti, artigianali e grandi classici.</p>
+                                    </div>
+                                    <div class="card-arrow">
+                                        <span>&#8594;</span>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <!-- Food -->
+                            <a href="#food" class="card card--food">
+                                <div class="card-tag card-tag--food">FOOD</div>
+                                <div class="card-inner">
+                                    <div class="card-text-block">
+                                        <h2 class="card-title">Lost in Flavors</h2>
+                                        <p class="card-subtitle">Burger, tapas e comfort food da pub.</p>
+                                    </div>
+                                    <div class="card-arrow">
+                                        <span>&#8594;</span>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <!-- Cocktail -->
+                            <a href="#cocktail" class="card card--cocktail">
+                                <div class="card-tag card-tag--cocktail">COCKTAIL</div>
+                                <div class="card-inner">
+                                    <div class="card-text-block">
+                                        <h2 class="card-title">Lost in Spirits</h2>
+                                        <p class="card-subtitle">Signature cocktail &amp; grandi classici.</p>
+                                    </div>
+                                    <div class="card-arrow">
+                                        <span>&#8594;</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </section>
+
+                        <section class="buttons-section">
+                            <a href="#allergeni" class="btn btn-outline">
+                                <span>Lista allergeni</span>
+                                <span class="btn-arrow">&#8594;</span>
+                            </a>
+
+                            <a href="#prenota" class="btn btn-outline btn-secondary">
+                                <span>Prenota un tavolo</span>
+                                <span class="btn-arrow">&#8594;</span>
+                            </a>
+                        </section>
+
+                        <!-- Sezioni di destinazione (placeholder, da personalizzare) -->
+                        <section id="birre" class="info-section">
+                            <h2>Le nostre birre</h2>
+                            <p>
+                                Aggiorna questa sezione con la lista delle spine, birre in bottiglia e lattina.
+                                Puoi inserire descrizioni, gradi alcolici e stili.
+                            </p>
+                        </section>
+
+                        <section id="food" class="info-section">
+                            <h2>Food &amp; burger</h2>
+                            <p>
+                                Qui puoi inserire il menu food completo: burger, panini, fritti, tapas e piatti speciali
+                                del giorno.
+                            </p>
+                        </section>
+
+                        <section id="cocktail" class="info-section">
+                            <h2>Cocktail &amp; spirits</h2>
+                            <p>
+                                Aggiungi la tua drink list, i signature cocktail di Flègo e la selezione di spirits.
+                            </p>
+                        </section>
+
+                        <section id="allergeni" class="info-section">
+                            <h2>Lista allergeni</h2>
+                            <p>
+                                Collega qui il PDF con la lista degli allergeni, oppure elenca gli ingredienti e gli allergeni
+                                principali dei tuoi piatti.
+                            </p>
+                        </section>
+
+                        <section id="prenota" class="info-section">
+                            <h2>Prenotazioni</h2>
+                            <p>
+                                Inserisci qui le informazioni per prenotare: numero di telefono, link a WhatsApp oppure
+                                al sistema di prenotazione online che utilizzi.
+                            </p>
+                        </section>
+                    </main>
+
+                    <footer class="site-footer">
+                        <div class="footer-top">
+                            <p class="footer-name">Flègo · Sorsi &amp; Morsi</p>
+                            <p class="footer-address">Via Nome della Strada 123 · Città</p>
+                            <p class="footer-hours">Aperti dal martedì alla domenica · 18:00 – 02:00</p>
+                        </div>
+                        <div class="footer-bottom">
+                            <p>&copy; <span id="year"></span> Flègo. Tutti i diritti riservati.</p>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Aggiorna automaticamente l'anno in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

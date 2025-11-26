@@ -1,0 +1,418 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #000000; /* nero pieno intorno al "telefono" */
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* WRAPPER DESKTOP (simula il telefono al centro) */
+
+.desktop-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.4rem;
+}
+
+.device-frame {
+    position: relative;
+    width: 360px;
+    max-width: 100%;
+    height: 780px;
+    max-height: calc(100vh - 2.8rem);
+    border-radius: 28px;
+    border: 3px solid #ffffff;
+    overflow: hidden;
+    background-color: #050505;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.95);
+}
+
+/* piccolo bordo laterale grigio, come nello screenshot */
+.device-frame::after {
+    content: "";
+    position: absolute;
+    top: 26px;
+    right: -12px;
+    width: 12px;
+    height: 60%;
+    border-radius: 10px;
+    background-color: #dcdcdc;
+}
+
+/* area scrollabile all'interno del "telefono" */
+.device-scroll {
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* CONTENUTO MOBILE (la vera pagina del sito) */
+
+.page {
+    min-height: 100%;
+    margin: 0;
+    max-width: 100%;
+    background: radial-gradient(circle at top, #202020 0, #050505 55%, #000 100%);
+    padding: 0 1.2rem 2.5rem;
+}
+
+/* HERO */
+
+.hero {
+    padding-top: 1.2rem;
+    padding-bottom: 1.2rem;
+}
+
+.hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.logo {
+    height: 64px;
+    width: auto;
+}
+
+.social-links {
+    display: flex;
+    gap: 0.7rem;
+}
+
+.social-links a {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 0.95rem;
+    transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.social-links a:hover {
+    background: #ffc928;
+    border-color: #ffc928;
+    color: #111;
+    transform: translateY(-1px);
+}
+
+.hero-text {
+    margin-top: 1.6rem;
+    text-align: left;
+}
+
+.hero-welcome {
+    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.hero-name {
+    font-size: 1.9rem;
+    font-weight: 700;
+    margin-top: 0.2rem;
+}
+
+.hero-subtitle {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 0.4rem;
+}
+
+/* CARDS */
+
+.content {
+    margin-top: 0.4rem;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.4rem;
+}
+
+.card {
+    position: relative;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.9));
+    padding: 0.55rem 0.8rem 0.75rem;
+    cursor: pointer;
+    transform: translateZ(0);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.06) 0,
+        rgba(255, 255, 255, 0.06) 2px,
+        transparent 2px,
+        transparent 6px
+    );
+    opacity: 0.25;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 30px rgba(0, 0, 0, 0.75);
+    border-color: rgba(255, 201, 40, 0.9);
+}
+
+.card-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+    gap: 0.75rem;
+}
+
+.card-text-block {
+    max-width: 80%;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.2rem;
+}
+
+.card-subtitle {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.card-arrow {
+    width: 46px;
+    height: 46px;
+    border-radius: 0.9rem;
+    border: 2px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+/* Card tags */
+
+.card-tag {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.15rem 0.6rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+}
+
+.card-tag--beer {
+    background-color: #ffc928;
+    color: #111;
+}
+
+.card-tag--food {
+    background-color: #ff2e63;
+    color: #fff;
+}
+
+.card-tag--cocktail {
+    background-color: #24e1aa;
+    color: #111;
+}
+
+.card--beer {
+    color: #ffc928;
+}
+
+.card--food {
+    color: #ff2e63;
+}
+
+.card--cocktail {
+    color: #24e1aa;
+}
+
+/* BUTTONS SECTION */
+
+.buttons-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.8rem;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1rem;
+    border-radius: 0.9rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+.btn-outline {
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: transparent;
+}
+
+.btn-secondary {
+    border-color: rgba(255, 201, 40, 0.9);
+}
+
+.btn:hover {
+    background: #ffc928;
+    color: #111;
+    transform: translateY(-2px);
+}
+
+.btn-arrow {
+    font-size: 1.1rem;
+}
+
+/* INFO SECTIONS */
+
+.info-section {
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.info-section h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.info-section p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+/* FOOTER */
+
+.site-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-top {
+    margin-bottom: 0.8rem;
+}
+
+.footer-name {
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+}
+
+.footer-address,
+.footer-hours {
+    line-height: 1.4;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 0.5rem;
+}
+
+/* RESPONSIVE: su mobile vero, niente cornice-telefono, la pagina va a pieno schermo */
+
+@media (max-width: 480px) {
+    .desktop-wrapper {
+        padding: 0;
+    }
+
+    .device-frame {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .device-frame::after {
+        display: none;
+    }
+
+    .device-scroll {
+        height: auto;
+        overflow: visible;
+    }
+
+    .page {
+        min-height: 100vh;
+        padding: 0 1.1rem 2.3rem;
+    }
+}
+
+/* RESPONSIVE: un po' più grande su tablet / grandi schermi */
+
+@media (min-width: 768px) {
+    .device-frame {
+        width: 390px;
+        height: 820px;
+    }
+
+    .hero {
+        padding-top: 1.6rem;
+    }
+
+    .hero-name {
+        font-size: 2.3rem;
+    }
+
+    .cards {
+        gap: 1.2rem;
+    }
+
+    .card {
+        padding: 0.7rem 1rem 0.9rem;
+    }
+}
